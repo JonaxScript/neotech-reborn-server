@@ -16,6 +16,11 @@ auch nach einem Neustart erhalten.
      https://raw.githubusercontent.com/JonaxScript/neotech-reborn-server/main/templates/neotech-reborn.xml
    ```
 
+   **Nur bei der ersten Installation ausführen.** Sobald du den Container
+   angelegt hast, speichert Unraid deine Einstellungen in genau dieser Datei.
+   Ein erneuter Download würde sie auf die Standardwerte zurücksetzen (siehe
+   „Logo der Vorlage aktualisieren“ weiter unten).
+
 2. Tab **Docker** → unten **Container hinzufügen** → oben bei **Vorlage** unter
    den Benutzervorlagen **NeoTech-Reborn** auswählen.
 3. Felder ausfüllen:
@@ -105,6 +110,21 @@ Die Antwort des Servers steht im **Log**, nicht in der Konsole.
 - **Neue Welt:** Container stoppen, im Server-Data-Ordner den Ordner `world`
   löschen, Container starten. Die Datapacks des Modpacks werden automatisch
   wieder eingesetzt.
+
+## Logo der Vorlage aktualisieren
+
+Unraid holt das Logo aus der Vorlage auf dem USB-Stick, nicht aus dem Image.
+Ändert sich das Logo auf GitHub, bleibt bei einem schon angelegten Container das
+alte. So tauschst du nur die Logo-Zeile aus, deine Einstellungen bleiben (im
+Unraid-Terminal):
+
+```bash
+sed -i 's#<Icon>.*</Icon>#<Icon>https://media.forgecdn.net/avatars/thumbnails/1135/584/256/256/638696980042288408.png</Icon>#' /boot/config/plugins/dockerMan/templates-user/my-NeoTech-Reborn.xml
+rm -f /var/lib/docker/unraid/images/NeoTech-Reborn-icon.png /usr/local/emhttp/state/plugins/dynamix.docker.manager/images/NeoTech-Reborn-icon.png
+```
+
+Danach den Docker-Tab mit Strg+F5 neu laden. Die Änderung bleibt dauerhaft,
+auch nach Neustarts und Image-Updates.
 
 ## In Community Applications (Apps-Tab) einreichen
 
