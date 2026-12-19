@@ -14,7 +14,7 @@
   <Category>GameServers:</Category>
   <WebUI/>
   <TemplateURL>https://raw.githubusercontent.com/JonaxScript/neotech-reborn-server/main/templates/neotech-reborn.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/JonaxScript/neotech-reborn-server/main/icon.png</Icon>
+  <Icon>https://media.forgecdn.net/avatars/thumbnails/1135/584/256/256/638696980042288408.png</Icon>
   <ExtraParams>--stop-timeout=120</ExtraParams>
   <PostArgs/>
   <CPUset/>

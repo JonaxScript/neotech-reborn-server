@@ -4,6 +4,14 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+    # Template, docs and icons do not change the image: no rebuild, so Unraid
+    # does not show an "update available" for an identical image.
+    paths-ignore:
+      - "**.md"
+      - "templates/**"
+      - "ca_profile.xml"
+      - "icon.png"
+      - "LICENSE"
   pull_request:
   schedule:
     # Monthly rebuild to pick up security updates of the Java base image.

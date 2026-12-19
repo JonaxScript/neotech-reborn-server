@@ -106,23 +106,46 @@ Die Antwort des Servers steht im **Log**, nicht in der Konsole.
   löschen, Container starten. Die Datapacks des Modpacks werden automatisch
   wieder eingesetzt.
 
-## In Community Applications veröffentlichen
+## In Community Applications (Apps-Tab) einreichen
 
-Das Repository erfüllt die Vorgaben des Einreichungsportals (seit Juni 2026):
-öffentliches Repo, `LICENSE` (MIT) im Hauptordner, `ca_profile.xml` mit
-Profiltext, eine XML-Datei pro App unter `templates/`, eigenes Icon.
+Hochladen musst du nichts: Community Applications liest alles direkt aus dem
+öffentlichen GitHub-Repository. Dort liegt schon alles, was das
+Einreichungsportal verlangt:
 
-1. Den Container vorher einmal erfolgreich laufen lassen (Schnellstart oben).
-2. <https://ca.unraid.net/submit> öffnen, mit dem Unraid-Konto anmelden.
-3. Die Repository-URL `https://github.com/JonaxScript/neotech-reborn-server`
-   eintragen, **Validate** und **Scan** ausführen, gemeldete Punkte beheben,
-   bestätigen.
-4. Optional: Im Unraid-Forum einen Support-Thread anlegen und dessen Link in
-   `ca_profile.xml` als `<Forum>` sowie im Template unter `<Support>` eintragen.
-   Bis dahin zeigt `<Support>` auf die GitHub-Issues.
+| Vorgabe | Im Repo |
+|---|---|
+| Öffentliches Repository | <https://github.com/JonaxScript/neotech-reborn-server> |
+| OSI-Lizenz im Hauptordner | `LICENSE` (MIT) |
+| Profil mit Text | `ca_profile.xml` |
+| Eine XML-Datei pro App | `templates/neotech-reborn.xml` |
+| Image in einer öffentlichen Registry | `ghcr.io/jonaxscript/neotech-reborn-server:latest` |
+
+So reichst du ein:
+
+1. Den Container vorher einmal in Unraid laufen lassen (Schnellstart oben) und
+   prüfen, dass Spieler sich verbinden können.
+2. <https://ca.unraid.net/submit> öffnen und **mit deinem Unraid-Konto
+   anmelden**.
+3. Eine neue Einreichung starten (die Seite ist englisch, Adresse
+   `ca.unraid.net/submit/new`) und als Repository eintragen:
+   `https://github.com/JonaxScript/neotech-reborn-server`
+4. **Validate** klicken: prüft die XML-Dateien.
+5. **Scan** klicken: prüft das Repository (Lizenz, Profil, Image, Icon).
+6. Meldet einer der beiden Schritte Fehler: Datei hier im Ordner anpassen,
+   committen und pushen, dann Validate und Scan erneut ausführen.
+7. Die Übersicht prüfen und die Einreichung **bestätigen**.
+8. Unraid prüft die App, das kann ein paar Tage dauern. Danach erscheint sie
+   im Apps-Tab unter „NeoTech“. Bis dahin läuft dein Server einfach über die
+   Benutzervorlage aus dem Schnellstart weiter.
+
+Optional, aber gern gesehen: Im Unraid-Forum einen Support-Thread für die App
+anlegen und dessen Link in `ca_profile.xml` als
+`<Forum>https://forums.unraid.net/topic/...</Forum>` sowie im Template unter
+`<Support>` eintragen. Bis dahin zeigt `<Support>` auf die GitHub-Issues.
+Fragen zur Einreichung beantwortet das Community-Apps-Board im Unraid-Forum.
 
 Änderungen am Template später einfach auf GitHub pushen. Community Applications
-liest sie von dort neu ein.
+liest sie von dort automatisch neu ein, eine neue Einreichung ist nicht nötig.
 
 ## Für dich als Maintainer
 
