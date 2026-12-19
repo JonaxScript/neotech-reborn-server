@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>NeoTech-Reborn</Name>
+  <Repository>ghcr.io/jonaxscript/neotech-reborn-server:latest</Repository>
+  <Registry>https://github.com/JonaxScript/neotech-reborn-server/pkgs/container/neotech-reborn-server</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/JonaxScript/neotech-reborn-server/issues</Support>
+  <Project>https://www.curseforge.com/minecraft/modpacks/neotech-reborn</Project>
+  <ReadMe>https://github.com/JonaxScript/neotech-reborn-server#readme</ReadMe>
+  <Overview>Dedicated server for the NeoTech Reborn Minecraft modpack (Minecraft 1.21.1, NeoForge, about 600 mods). On first start the container downloads the official server pack from CurseForge (about 1.7 GB), so the first start takes several minutes. Without a CurseForge API key it installs the server pack version built into the image; with an API key it always installs the newest server pack and updates on restart. Set EULA to true to accept the Minecraft EULA. The pack needs a lot of memory: give Java at least 10 GB (JVM Options) and make sure your server has that much free RAM. Console commands: open the container console and run "mc-cmd say Hello"; the answer appears in the log. This is an unofficial container, not made by the modpack author.</Overview>
+  <Category>GameServers:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/JonaxScript/neotech-reborn-server/main/templates/neotech-reborn.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/JonaxScript/neotech-reborn-server/main/icon.png</Icon>
+  <ExtraParams>--stop-timeout=120</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>You must accept the Minecraft EULA (https://aka.ms/MinecraftEULA) by setting EULA to true. Recommended: 12 GB of free RAM or more.</Requires>
+  <Changes>
+### 2026-12-19
+- First release.
+  </Changes>
+  <Config Name="Server Port" Target="25565" Default="25565" Mode="tcp" Description="Port players connect to (TCP). Change the left value if 25565 is already in use on your server." Type="Port" Display="always" Required="true" Mask="false">25565</Config>
+  <Config Name="Server Data" Target="/data" Default="/mnt/user/appdata/neotech-reborn" Mode="rw" Description="Folder on your server for the world, mods, configs and logs. Use an empty folder for a new server." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/neotech-reborn</Config>
+  <Config Name="EULA" Target="EULA" Default="false|true" Mode="" Description="Set to true to accept the Minecraft EULA (https://aka.ms/MinecraftEULA). The server does not start otherwise." Type="Variable" Display="always" Required="true" Mask="false">false</Config>
+  <Config Name="JVM Options (RAM)" Target="JVM_OPTS" Default="-Xms10G -Xmx10G" Mode="" Description="Java options. -Xmx is the maximum RAM, -Xms the starting RAM. The pack's tuned GC flags are added automatically; anything set here overrides them." Type="Variable" Display="always" Required="true" Mask="false">-Xms10G -Xmx10G</Config>
+  <Config Name="MOTD" Target="MOTD" Default="A NeoTech Reborn Server" Mode="" Description="Server description shown in the multiplayer list. Colour codes with the section sign work, and \n starts a second line. Leave empty to keep the pack's own MOTD." Type="Variable" Display="always" Required="false" Mask="false">A NeoTech Reborn Server</Config>
+  <Config Name="Max Players" Target="MAX_PLAYERS" Default="20" Mode="" Description="Maximum number of players online at the same time." Type="Variable" Display="always" Required="true" Mask="false">20</Config>
+  <Config Name="OPs (Operators)" Target="OPS" Default="" Mode="" Description="Minecraft names that get operator rights (level 4), separated by commas, for example: Name1,Name2. Names are added to ops.json; removing a name here does not remove its rights (use /deop)." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="CurseForge API Key" Target="CF_API_KEY" Default="" Mode="" Description="Optional. With a key the container installs the newest server pack and updates it on restart. Without a key it uses the server pack version built into the image. Get a key at https://console.curseforge.com" Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Pack Version" Target="PACK_VERSION" Default="latest" Mode="" Description="Needs the API key. latest = newest release that has a server pack, or a fixed version such as 1.6.6.0 to stop updates." Type="Variable" Display="advanced" Required="false" Mask="false">latest</Config>
+  <Config Name="Server Pack File ID" Target="CF_SERVER_PACK_FILE_ID" Default="" Mode="" Description="Optional, works without an API key. CurseForge file ID of a server pack zip (the number in the server pack's download link). Overrides Pack Version." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID the server runs as (Unraid default: 99 = nobody)." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID the server runs as (Unraid default: 100 = users)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="UMASK" Target="UMASK" Default="0002" Mode="" Description="File permission mask for new files." Type="Variable" Display="advanced" Required="false" Mask="false">0002</Config>
+</Container>

@@ -1,0 +1,8 @@
+# Local test data and secrets never belong in the repository.
+data/
+*.env
+.env*
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

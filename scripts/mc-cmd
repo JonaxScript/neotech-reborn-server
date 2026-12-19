@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Sends a command to the running Minecraft server console.
+#   docker exec NeoTech-Reborn mc-cmd say Hello
+#   docker exec NeoTech-Reborn mc-cmd op SomePlayer
+# The server's answer shows up in the container log.
+set -euo pipefail
+
+FIFO="/tmp/minecraft-console"
+
+if (( $# == 0 )); then
+  echo "Usage: mc-cmd <server command>   (example: mc-cmd say Hello)" >&2
+  exit 2
+fi
+if [[ ! -p "$FIFO" ]]; then
+  echo "The server console is not available (is the server running?)." >&2
+  exit 1
+fi
+printf '%s\n' "$*" >"$FIFO"
+echo "Sent: $*  (see the container log for the answer)"

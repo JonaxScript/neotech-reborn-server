@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>
+    Unofficial Docker container for running a dedicated server for the NeoTech Reborn Minecraft modpack (Minecraft 1.21.1, NeoForge) on Unraid. The container downloads the official server pack from CurseForge at start-up and keeps it up to date. Report problems and ask questions in the GitHub issues of this repository.
+  </Profile>
+  <Icon>https://raw.githubusercontent.com/JonaxScript/neotech-reborn-server/main/icon.png</Icon>
+  <WebPage>https://github.com/JonaxScript/neotech-reborn-server</WebPage>
+</CommunityApplications>
