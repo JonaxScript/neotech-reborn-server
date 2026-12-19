@@ -10,6 +10,16 @@ official server pack from CurseForge, installs it into `/data` and keeps it up
 to date. The modpack is "All Rights Reserved" by its author and is not
 redistributed here.
 
+## Images
+
+| Registry | Image |
+|---|---|
+| GitHub Container Registry (used by the Unraid template) | `ghcr.io/jonaxscript/neotech-reborn-server:latest` |
+| Docker Hub | `jonaxio/neotech-reborn-server:latest` |
+
+Both contain the same image for `linux/amd64` and `linux/arm64`. Prefer
+ghcr.io: Docker Hub limits anonymous pulls per IP address.
+
 ## How the server pack is downloaded
 
 | Setup | What the container installs | API key |
@@ -101,6 +111,9 @@ updates; some pack updates recommend a new world.
   image.
 - GitHub Actions builds `linux/amd64` and `linux/arm64` images and pushes them
   to GHCR on every push to `main`, and once a month for base image updates.
+  It also pushes to Docker Hub when the repository variable
+  `DOCKERHUB_USERNAME` and the secret `DOCKERHUB_TOKEN` (a Docker Hub access
+  token with Read & Write permission) are set.
 
 ## License
 

@@ -1,7 +1,9 @@
 # Anleitung: NeoTech Reborn Server auf Unraid
 
 - Repository: <https://github.com/JonaxScript/neotech-reborn-server>
-- Docker-Image: `ghcr.io/jonaxscript/neotech-reborn-server:latest`
+- Docker-Image: `ghcr.io/jonaxscript/neotech-reborn-server:latest` (wird von
+  der Unraid-Vorlage genutzt)
+- Kopie auf Docker Hub: `jonaxio/neotech-reborn-server:latest`
 
 ## Schnellstart: in Unraid installieren, ohne Community Apps
 
@@ -184,6 +186,15 @@ Wenn ein neues Server-Pack erscheint, in `scripts/pack-defaults.sh` die Werte
 pushen. GitHub baut dann ein neues Image, und alle Nutzer ohne API-Key bekommen
 die neue Version beim nächsten Image-Update. Zusätzlich baut GitHub das Image
 einmal im Monat neu, damit Sicherheitsupdates von Java und Ubuntu ankommen.
+
+**Docker Hub automatisch mitaktualisieren:** Der Build lädt das Image zusätzlich
+zu Docker Hub hoch, sobald bei GitHub das Secret `DOCKERHUB_TOKEN` hinterlegt
+ist (die Variable `DOCKERHUB_USERNAME` = `jonaxio` ist schon gesetzt). Token
+erstellen: hub.docker.com → Profilbild → Account settings → Personal access
+tokens → Generate new token, Berechtigung **Read & Write**. Eintragen unter
+<https://github.com/JonaxScript/neotech-reborn-server/settings/secrets/actions>
+→ New repository secret, Name `DOCKERHUB_TOKEN`. Ohne das Secret bleibt die
+Kopie auf Docker Hub auf dem Stand des letzten Uploads.
 
 Das Paket auf ghcr.io muss **öffentlich** sein, sonst kann Unraid das Image
 nicht laden: GitHub → Profil → **Packages** → `neotech-reborn-server` →
