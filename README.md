@@ -57,7 +57,17 @@ pack.
 | `25565/tcp` | Minecraft |
 | `/data` | World, mods, configs, logs. Mount a folder of your host here. |
 
-## Quick start (docker run)
+## Quick start
+
+**On Unraid, use the template** ([`templates/neotech-reborn.xml`](templates/neotech-reborn.xml),
+or the Apps tab once it is listed there). A container created with
+`docker run` cannot be changed with "Edit" in the Unraid web UI.
+
+### docker run
+
+Replace `/path/on/host/neotech-reborn` with a folder on your host (on Unraid
+for example `/mnt/user/appdata/neotech-reborn`) and `YourName` with your
+Minecraft name (several names: `Name1,Name2`).
 
 ```bash
 docker run -d --name neotech-reborn \
@@ -69,13 +79,38 @@ docker run -d --name neotech-reborn \
   -e MAX_PLAYERS=10 \
   -e OPS="YourName" \
   --stop-timeout 120 \
+  --restart unless-stopped \
   ghcr.io/jonaxscript/neotech-reborn-server:latest
+```
+
+Optional API key: add `-e CF_API_KEY='your-key'` in single quotes, because
+keys can contain `$`. The line breaks with `\` work in Linux shells (also the
+Unraid terminal), not in Windows PowerShell.
+
+### docker compose
+
+```yaml
+services:
+  neotech-reborn:
+    image: ghcr.io/jonaxscript/neotech-reborn-server:latest
+    container_name: neotech-reborn
+    ports:
+      - "25565:25565"
+    volumes:
+      - /path/on/host/neotech-reborn:/data
+    environment:
+      EULA: "true"
+      JVM_OPTS: "-Xms10G -Xmx10G"
+      MOTD: "My NeoTech Reborn Server"
+      MAX_PLAYERS: "10"
+      OPS: "YourName"
+      # CF_API_KEY: "your-key"   # optional; write every $ in the key as $$
+    stop_grace_period: 2m
+    restart: unless-stopped
 ```
 
 The first start downloads about 1.7 GB and takes several minutes. The server
 is ready when the log shows `Done (...)! For help, type "help"`.
-
-In docker-compose files, write a `$` in the API key as `$$`.
 
 ## Console commands
 
