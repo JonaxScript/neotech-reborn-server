@@ -33,6 +33,11 @@ jobs:
   image:
     needs: lint
     runs-on: ubuntu-latest
+    env:
+      # Docker Hub is used only when the repository variable DOCKERHUB_USERNAME
+      # and the secret DOCKERHUB_TOKEN (Docker Hub access token) are set.
+      DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+      DOCKERHUB_ENABLED: ${{ vars.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -47,12 +52,33 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Log in to Docker Hub
+        if: github.event_name != 'pull_request' && env.DOCKERHUB_ENABLED == 'true'
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Image names
+        id: names
+        run: |
+          {
+            echo "list<<EOF"
+            echo "ghcr.io/${GITHUB_REPOSITORY}"
+            if [ "$DOCKERHUB_ENABLED" = "true" ]; then
+              echo "docker.io/${DOCKERHUB_USERNAME}/neotech-reborn-server"
+            else
+              echo "Docker Hub not configured: pushing to ghcr.io only." >&2
+            fi
+            echo "EOF"
+          } >>"$GITHUB_OUTPUT"
+
       - name: Image tags
         id: meta
         uses: docker/metadata-action@v6
         with:
-          # GHCR needs a lower-case name; metadata-action converts it.
-          images: ghcr.io/${{ github.repository }}
+          # Registries need lower-case names; metadata-action converts them.
+          images: ${{ steps.names.outputs.list }}
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=semver,pattern={{version}}
