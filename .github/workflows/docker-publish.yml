@@ -10,7 +10,7 @@ on:
       - "**.md"
       - "templates/**"
       - "ca_profile.xml"
-      - "icon.png"
+      - "images/**"
       - "LICENSE"
   pull_request:
   schedule:

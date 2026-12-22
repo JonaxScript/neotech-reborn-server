@@ -121,7 +121,7 @@ alte. So tauschst du nur die Logo-Zeile aus, deine Einstellungen bleiben (im
 Unraid-Terminal):
 
 ```bash
-sed -i 's#<Icon>.*</Icon>#<Icon>https://media.forgecdn.net/avatars/thumbnails/1135/584/256/256/638696980042288408.png</Icon>#' /boot/config/plugins/dockerMan/templates-user/my-NeoTech-Reborn.xml
+sed -i 's#<Icon>.*</Icon>#<Icon>https://raw.githubusercontent.com/JonaxScript/neotech-reborn-server/main/images/neotech-reborn-icon.png</Icon>#' /boot/config/plugins/dockerMan/templates-user/my-NeoTech-Reborn.xml
 rm -f /var/lib/docker/unraid/images/NeoTech-Reborn-icon.png /usr/local/emhttp/state/plugins/dynamix.docker.manager/images/NeoTech-Reborn-icon.png
 ```
 
@@ -178,7 +178,8 @@ liest sie von dort automatisch neu ein, eine neue Einreichung ist nicht nötig.
 | `scripts/pack-defaults.sh` | Projekt-ID und eingebaute Server-Pack-Version (für Betrieb ohne API-Key) |
 | `scripts/mc-cmd` | Schickt Befehle an die Server-Konsole |
 | `templates/neotech-reborn.xml` | Unraid-Template mit allen Variablen |
-| `ca_profile.xml`, `LICENSE`, `icon.png` | Pflichtdateien für Community Applications |
+| `ca_profile.xml`, `LICENSE` | Pflichtdateien für Community Applications |
+| `images/neotech-reborn-icon.png` | Offizielles Modpack-Logo für Vorlage und Profil. Community Apps zeigt nur Bilder von freigegebenen Servern wie GitHub an. |
 | `.github/workflows/docker-publish.yml` | GitHub baut das Image bei jedem Push auf `main` und stellt es auf ghcr.io bereit |
 
 Wenn ein neues Server-Pack erscheint, in `scripts/pack-defaults.sh` die Werte
